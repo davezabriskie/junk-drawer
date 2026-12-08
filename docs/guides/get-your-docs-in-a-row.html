@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handbook of Animal-Free Idiom</title>
+<style>
+  :root{color-scheme:dark;--bg:#14161a;--card:#1c1f25;--ink:#e7e5df;--muted:#9a9ea6;--pink:#c8b27a;--mint:#e7e5df;--line:#ffffff1f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Iowan Old Style",Palatino,Georgia,serif}
+  main{max-width:38rem;margin:0 auto;padding:2rem 1rem 3rem}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:3px;padding:.45rem 1rem}
+  button:hover,button:focus-visible{border-color:var(--pink)}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>h1{font-weight:500;font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.2;margin:0;border-bottom:3px double var(--line);padding-bottom:.8rem}.sub{color:var(--muted);margin:.4rem 0 1.5rem}</style>
+<h1>Handbook of Animal-Free Idiom</h1>
+<p class="sub">Recommended alternatives to established expressions that refer to animals.</p>
+
+<style>
+  #spot{background:var(--card);border-radius:3px;padding:1.4rem;border:1px solid var(--line)}
+  #big{font-size:1.6rem;font-weight:600;color:var(--pink);margin:0 0 .3rem}
+  #was{display:block;color:var(--muted);font-size:.85rem;text-decoration:line-through 1px #b5645a}#when{color:var(--muted);font-size:.85rem;margin:.2rem 0 1rem}
+  #url{color:var(--muted);font-size:.8rem;overflow-wrap:anywhere;user-select:all;margin:.6rem 0 0}#url:empty{display:none}
+  .row{display:flex;gap:.5rem;flex-wrap:wrap}
+</style>
+<section id="spot" aria-live="polite">
+  <p id="big">When figs fly</p>
+  <s id="was"><span class="sr">Replaces: </span>When pigs fly</s>
+  <p id="when">When you mean: never</p>
+  <div class="row"><button id="spin">Next entry</button><button id="copyBig">Copy</button><button id="linkBig">Copy link</button></div>
+  <p id="url"></p>
+</section>
+
+<style>
+  #q{width:100%;margin:1.5rem 0 .8rem;padding:.8rem 1.1rem;border-radius:3px;border:1px solid var(--line);background:var(--card)}
+  #q:focus{outline:2px solid var(--pink)}
+  #chips{display:flex;gap:.5rem;flex-wrap:wrap}
+  #chips button[aria-pressed="true"]{background:var(--mint);color:var(--bg);font-weight:700}
+  #count{color:var(--muted);font-size:.85rem}
+  ul{list-style:none;padding:0;margin:0}
+  li{padding:1rem 0;border-top:1px solid var(--line)}
+  li s{display:block;color:var(--muted);font-size:.85rem;text-decoration:line-through 1px #b5645a}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .acts{display:flex;gap:.5rem;margin-top:.5rem}.acts button{font-size:.8rem;padding:.25rem .7rem}
+  li div{min-width:0}
+  li b{display:block;color:var(--mint);font-size:1.15rem}
+  li .when{color:var(--muted);font-size:.85rem}
+</style>
+<input id="q" type="search" placeholder="Search an idiom or a meaning" aria-label="Search">
+<div id="chips"></div>
+<p id="count" role="status"></p>
+<ul id="list"></ul>
+</main>
+
+<script>
+// original|swap|meaning|harm of original (H M L)|* = recommended
+const DATA = `Bigger fish to fry|Bigger pies to fry|More important things to do|H|*
+Sitting duck|Sitting dock|Easy target|H
+Kill two birds with one stone|Fill two bins with one stone|Do two things at once|H|*
+Beat a dead horse|Beat a dead course|Keep pushing a settled point|H
+Flog a dead horse|Flog a dead Porsche|Waste effort on a lost cause|H|*
+More than one way to skin a cat|More than one way to skin a kumquat|There are several methods|H|*
+Shooting fish in a barrel|Shooting figs in a barrel|Very easy|H|*
+Like lambs to the slaughter|Like yams to the slaughter|Unaware of coming trouble|H|*
+Your goose is cooked|Your toast is cooked|You are in serious trouble|H
+Kill the goose that lays the golden eggs|Cut down the spruce that lays the golden seeds|Destroy your source of gain|H
+Wring its neck|Chuck it out the window|Express fury at something|H
+Curiosity killed the cat|Curiosity killed the chat|Prying brings trouble|H|*
+Dog eat dog|Cog eat cog|Ruthlessly competitive|H|*
+Like a chicken with its head cut off|Like a kitchen with its bread cut off|Frantic and disorganized|H
+Run with the hare and hunt with the hounds|Play both sides|Back both sides|H
+Flog it like a rented mule|Drive it like a rental|Overuse harshly|H
+Straw that broke the camel's back|Straw that broke the candle's back|The final small burden|H|*
+Red rag to a bull|Red rag to a bell|Sure to provoke|H|*
+Deer in the headlights|Deed in the headlights|Frozen with surprise|H
+Drop like flies|Drop like fries|Fall in large numbers|H|*
+Bring home the bacon|Bring home the baking|Earn the income|M|*
+Guinea pig|Guinea fig|Test subject|M|*
+Cash cow|Cash crop|Reliable money maker|M
+Milk it for all it's worth|Juice it for all it's worth|Exploit fully|M|*
+Work like a dog|Work like a cog|Work very hard|M|*
+Workhorse|Powerhouse|Dependable heavy worker|M
+Put out to pasture|Put out to pasta|Force into retirement|M|*
+Dangle a carrot|Dangle a cupcake|Offer an incentive|M
+Rat race|Rut race|Exhausting competition|M
+Eat like a pig|Eat like a bottomless pit|Eat messily or a lot|M
+Sweat like a pig|Sweat like a jig|Sweat heavily|M
+Pigheaded|Fig-headed|Stubborn|M|*
+Put lipstick on a pig|Put lipstick on a fig|Dress up something bad|M|*
+Male chauvinist pig|Male chauvinist prig|Sexist man|M|*
+Rat someone out|Tell on someone|Inform on someone|M
+Smell a rat|Smell a rot|Suspect deceit|M|*
+Snake in the grass|Rake in the grass|Hidden traitor|M
+Chicken out|Chickpea out|Back down from fear|M|*
+Bird brain|Pea brain|Foolish person|M
+Stubborn as a mule|Stubborn as a stool|Very stubborn|M
+Make an ass of yourself|Make an ash of yourself|Act foolishly|M
+Black sheep|Black sheet|Family outcast|M|*
+Wolf in sheep's clothing|Rogue in cheap clothing|Danger in disguise|M
+Dirty dog|Dirty cog|Dishonest person|M
+Lame duck|Lame dock|Official with fading power|M
+Open a can of worms|Open a can of germs|Start a messy problem|M|*
+Stir up a hornet's nest|Stir up a cornet's mess|Provoke an angry reaction|M
+Take the bull by the horns|Take the tool by the handles|Tackle a problem directly|M
+Hold your horses|Hold your hoses|Wait|M|*
+Straight from the horse's mouth|Straight from the source's mouth|From the original source|M|*
+Don't look a gift horse in the mouth|Don't look a gift horn in the mouth|Don't nitpick a gift|M|*
+Put the cart before the horse|Put the cart before the porch|Do things out of order|M|*
+Don't count your chickens before they hatch|Don't count your chickpeas before they sprout|Don't assume success|M|*
+Put all your eggs in one basket|Put all your kegs in one basket|Risk everything on one plan|M|*
+Walk on eggshells|Walk on nutshells|Be very careful|M|*
+The world is your oyster|The world is your orchard|You can do anything|M
+Like a fish out of water|Like a dish out of water|Out of place|M|*
+Another kettle of fish|Another kettle of dish|A different matter|M
+Off the hook|Off the nook|Free of blame|M
+Take the bait|Fall for it|Fall for a trick|M
+Let the cat out of the bag|Let the hat out of the bag|Reveal a secret|M|*
+A bird in the hand is worth two in the bush|A bud in the hand is worth two in the bush|Keep what is certain|M|*
+Clip someone's wings|Clip someone's swings|Limit freedom|M
+Ruffle feathers|Ruffle sweaters|Annoy people|M
+Scapegoat|Scapecoat|One blamed for others|M|*
+Eat crow|Eat humble pie|Admit you were wrong|M
+Loaded for bear|Loaded for pear|Ready for a fight|M
+Dog and pony show|Log and phony show|Showy presentation|M
+One-trick pony|One-trick phony|Has only one skill|M|*
+Wild goose chase|Wild juice chase|Hopeless search|M|*
+Fly the coop|Fly the scoop|Escape or leave|M|*
+Cold turkey|Cold turnip|Quit all at once|M
+Packed like sardines|Packed to the rafters|Very crowded|M
+Fish for compliments|Dig for compliments|Seek praise|M
+Hook, line and sinker|Book, line and thinker|Completely fooled|M|*
+Jump the shark|Jump the chart|Decline into absurdity|M
+Bull in a china shop|Ball in a china shop|Clumsy and careless|M|*
+Lock the barn door after the horse has bolted|Lock the barn door after the Porsche has bolted|Act too late|M|*
+You can lead a horse to water|You can lead a Porsche to water|You can't force someone|M|*
+Horse trading|Course trading|Hard bargaining|M
+Put the cat among the pigeons|Put the hat among the pigments|Cause an uproar|M
+In the doghouse|In the log house|In disgrace|M
+Buy a pig in a poke|Buy a fig in a poke|Buy without inspecting|M
+Separate the sheep from the goats|Separate the sheets from the coats|Sort good from bad|M
+Into the lion's den|Into the iron den|Face a hostile group|M
+Pig out|Fig out|Overeat|M|*
+Cast pearls before swine|Cast pearls before twine|Waste value on the unappreciative|M|*
+Loan shark|Loan shirk|Predatory lender|M
+Weasel out|Wriggle out|Dodge a duty|M
+Stool pigeon|Snitch|Informer|M
+Snake oil|Shake oil|Fake remedy|M
+Worm your way in|Warm your way in|Sneak into favor|M
+Blind as a bat|Blind as a hat|Sees poorly|M|*
+Every dog has its day|Every log has its day|Everyone gets a chance|L|*
+Dark horse|Dark Porsche|Surprise contender|L
+Healthy as a horse|Healthy as a spruce|Very healthy|L
+Take to it like a duck to water|Take to it like a duct to water|Learn naturally|L|*
+Wise as an owl|Wise as a towel|Very wise|L
+Eagle eye|Easel eye|Sharp observer|L
+Free as a bird|Free as a breeze|Unrestricted|L
+Spread your wings|Spread your springs|Try new things|L
+Busy as a bee|Busy as can be|Very busy|L
+Social butterfly|Social butterscotch|Very sociable person|L|*
+Wouldn't hurt a fly|Wouldn't hurt a pie|Gentle|L
+Memory like an elephant|Memory like an element|Excellent memory|L
+Brave as a lion|Brave as an iron|Very brave|L
+Bear hug|Pear hug|Big embrace|L|*
+Crocodile tears|Crockery tears|Fake sorrow|L
+Sick as a dog|Sick as a log|Very ill|L
+Dog days|Smog days|Hottest part of summer|L
+Barking up the wrong tree|Parking under the wrong tree|Pursuing the wrong lead|L|*
+Let sleeping dogs lie|Let sleeping logs lie|Don't stir up trouble|L|*
+A horse of a different color|A course of a different color|A different matter|L|*
+Get off your high horse|Get off your high porch|Stop acting superior|L|*
+Get your ducks in a row|Get your ducts in a row|Get organized|L|*
+Water off a duck's back|Water off a truck's back|Criticism has no effect|L|*
+Ugly duckling|Ugly dumpling|Late bloomer|L|*
+Early bird gets the worm|The early bud gets the warmth|Act early to win|L
+Birds of a feather flock together|Buds of a flower bunch together|Similar people group up|L
+As the crow flies|As the arrow flies|In a straight line|L
+Make a beeline|Make a V-line|Go directly|L
+Butterflies in your stomach|Flutters in your stomach|Nervous|L
+Fly on the wall|Eye on the wall|Unseen observer|L
+Elephant in the room|Element in the room|Obvious ignored issue|L|*
+Lion's share|Giant's share|Largest portion|L
+Cry wolf|Cry golf|Raise false alarms|L
+Wolf down|Gulp down|Eat fast|L
+Sly as a fox|Sly as a box|Cunning|L
+Clam up|Clamp up|Go silent|L|*
+At a snail's pace|At a nail's pace|Very slowly|L|*
+Raining cats and dogs|Raining hats and logs|Raining hard|L|*
+Cat got your tongue|Hat got your tongue|Why so quiet|L|*
+Cat nap|Cap nap|Short sleep|L
+Curl up like a cat|Curl up in a ball|Get cozy|L
+Look what the cat dragged in|Look what the mat dragged in|Teasing greeting|L|*
+Like herding cats|Like stacking hats|Hard to organize|L
+The cat's pajamas|The hat's pajamas|Excellent|L|*
+Horse around|Goof around|Play roughly|L
+Until the cows come home|Until the crowds come home|For a very long time|L|*
+Holy cow|Holy chow|Exclamation of surprise|L|*
+When pigs fly|When figs fly|Never|L|*
+Happy as a pig in mud|Happy as a fig in mud|Blissfully content|L|*
+A little bird told me|A little word told me|I heard it privately|L|*
+Night owl|Night towel|Stays up late|L
+The bee's knees|The pea's knees|Excellent|L|*
+A bee in your bonnet|A pea in your bonnet|Fixated on something|L|*
+Ants in your pants|Plants in your pants|Restless|L|*
+Snug as a bug in a rug|Snug as a mug in a rug|Very cozy|L|*
+Quiet as a mouse|Quiet as a house|Very quiet|L
+Monkey business|Funky business|Mischief|L
+Monkey see, monkey do|Money see, money do|Copying without thought|L|*
+Whale of a time|Have a blast|Great fun|L
+Happy as a clam|Happy as a clamp|Content|L|*
+Frog in your throat|Fog in your throat|Hoarse|L|*
+Fight like cats and dogs|Fight like hats and logs|Quarrel constantly|L
+Scaredy-cat|Scaredy-hat|Easily frightened|L|*
+Fat cat|Fat hat|Rich, powerful person|L
+Copycat|Copyhat|Imitator|L|*
+When the cat's away, the mice will play|When the hat's away, the dice will play|People misbehave unsupervised|L|*
+His bark is worse than his bite|His spark is worse than his bite|Less fierce than he sounds|L|*
+Hair of the dog|Hair of the log|Drink to cure a hangover|L|*
+Can't teach an old dog new tricks|Can't teach an old log new tricks|Habits are hard to change|L|*
+Tail wagging the dog|Tag wagging the bag|Minor part in control|L
+Go hog wild|Go bog wild|Lose restraint|L|*
+Get someone's goat|Get under someone's skin|Annoy someone|L
+Pony up|Penny up|Pay what's owed|L
+Eat like a horse|Eat like a course|Eat a lot|L
+Change horses midstream|Change course midstream|Switch plans partway|L
+Talk turkey|Talk turnip|Speak frankly|L
+Mother hen|Mother pen|Fussy protector|L
+Scarce as hen's teeth|Scarce as pen's teeth|Very rare|L|*
+Rule the roost|Rule the roof|Be in charge|L
+Chickens come home to roost|Chickpeas come home to roast|Consequences catch up|L|*
+No spring chicken|No spring chickpea|Not young|L|*
+Pecking order|Picking order|Social ranking|L
+Feather your nest|Pad your vest|Enrich yourself|L
+Cock-and-bull story|Clock-and-bell story|Absurd excuse|L
+Red herring|Red earring|Misleading clue|L|*
+Swan song|Last hurrah|Final performance|L
+Watch like a hawk|Watch like a clock|Watch closely|L
+Eager beaver|Eager believer|Keen person|L
+Squirrel away|Stash away|Save secretly|L
+Ferret out|Root out|Search until found|L
+Have a cow|Have a wow|Overreact|L
+Leopard can't change its spots|A leotard can't change its spots|Nature doesn't change|L|*
+800-pound gorilla|800-pound vanilla|Dominant player|L|*
+Go ape|Go grape|Go wild|L
+Make a mountain out of a molehill|Make a mountain out of a pothole|Exaggerate a problem|L|*
+Shoot the bull|Shoot the breeze|Chat idly|L
+Sacred cow|Untouchable|Beyond criticism|L
+Mad as a hornet|Mad as a cornet|Very angry|L
+Bats in the belfry|Hats in the belfry|Eccentric|L|*
+Wolf at the door|Golf at the door|Money trouble looming|L
+Golden goose|Golden spruce|A reliable source of money|L`.split("\n").map(l => l.split("|"));
+
+const $ = id => document.getElementById(id);
+const FILTERS = { "All entries": () => true, "Recommended": d => d[4] === "*", "Priority revisions": d => d[3] === "H" };
+let filter = "All entries", current = DATA.find(d => d[1] === "When figs fly");
+
+function copy(text, button) {
+  const label = button.textContent;
+  const done = msg => { button.textContent = msg; setTimeout(() => button.textContent = label, 1200); };
+  try { navigator.clipboard.writeText(text).then(() => done("Copied"), () => done("Select to copy")); }
+  catch { done("Select to copy"); }
+}
+const BASE = location.origin + location.pathname;
+const slug = d => d[0].toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function replaces() { const n = el("span", "Replaces: "); n.className = "sr"; return n; }
+function whenText(d) { return `When you mean: ${/^I /.test(d[2]) ? d[2] : d[2][0].toLowerCase() + d[2].slice(1)}`; }
+function show(d) {
+  current = d;
+  $("big").textContent = d[1];
+  $("was").replaceChildren(replaces(), d[0]);
+  $("when").textContent = whenText(d);
+  $("url").textContent = "";
+}
+function pick(d) { show(d); location.hash = slug(d); }
+function link(d, button) {
+  const url = `${BASE}#${slug(d)}`;
+  const fail = () => { pick(d); $("url").textContent = url; $("spot").scrollIntoView(); };
+  try { navigator.clipboard.writeText(url).then(() => copied(button, "Link copied"), fail); }
+  catch { fail(); }
+}
+function copied(button, msg) {
+  const label = button.dataset.label || (button.dataset.label = button.textContent);
+  button.textContent = msg;
+  setTimeout(() => button.textContent = label, 1200);
+}
+function fromHash() {
+  const d = DATA.find(x => slug(x) === location.hash.slice(1));
+  if (d && d !== current) show(d);
+  return d;
+}
+function el(tag, text) { const n = document.createElement(tag); n.textContent = text; return n; }
+
+function render() {
+  const terms = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = DATA.filter(d => FILTERS[filter](d) && terms.every(t => `${d[0]} ${d[1]} ${d[2]}`.toLowerCase().includes(t)));
+  $("list").replaceChildren(...hits.map(d => {
+    const li = el("li", ""), div = el("div", ""), b = el("button", "Copy");
+    const old = el("s", "");
+    old.append(replaces(), d[0]);
+    const when = el("span", whenText(d));
+    when.className = "when";
+    div.append(el("b", d[1]), old, when);
+    b.onclick = () => copy(d[1], b);
+    const l = el("button", "Link");
+    l.setAttribute("aria-label", `Copy link to ${d[1]}`);
+    l.onclick = () => link(d, l);
+    const acts = el("div", "");
+    acts.className = "acts";
+    acts.append(b, l);
+    li.append(div, acts);
+    return li;
+  }));
+  $("count").textContent = hits.length ? `${hits.length} entries` : "No entry found. Search a single word from the original expression.";
+  for (const c of $("chips").children) c.setAttribute("aria-pressed", c.textContent === filter);
+}
+for (const name of Object.keys(FILTERS)) {
+  const b = el("button", name);
+  b.onclick = () => { filter = name; render(); };
+  $("chips").append(b);
+}
+$("spin").onclick = () => {
+  const pool = DATA.filter(d => d[4] === "*" && d !== current);
+  pick(pool[Math.floor(Math.random() * pool.length)]);
+};
+$("copyBig").onclick = e => copy(current[1], e.target);
+$("linkBig").onclick = e => link(current, e.target);
+$("q").oninput = render;
+addEventListener("hashchange", fromHash);
+render();
+fromHash();
+</script>
+</body>
+</html>
