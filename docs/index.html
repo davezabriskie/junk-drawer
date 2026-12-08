@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Handbook of Animal-Free Idiom</title>
+<title>Handbook of Animal-Free Idioms</title>
 <style>
   :root{color-scheme:dark;--bg:#14161a;--card:#1c1f25;--ink:#e7e5df;--muted:#9a9ea6;--pink:#c8b27a;--mint:#e7e5df;--line:#ffffff1f}
   *{box-sizing:border-box}
@@ -18,8 +18,8 @@
 <body>
 <main>
 <style>h1{font-weight:500;font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.2;margin:0;border-bottom:3px double var(--line);padding-bottom:.8rem}.sub{color:var(--muted);margin:.4rem 0 1.5rem}</style>
-<h1>Handbook of Animal-Free Idiom</h1>
-<p class="sub">Recommended alternatives to established expressions that refer to animals.</p>
+<h1>Handbook of Animal-Free Idioms</h1>
+<p class="sub">Reducing harm to animals, one figure of speech at a time.</p>
 
 <style>
   #spot{background:var(--card);border-radius:3px;padding:1.4rem;border:1px solid var(--line)}
@@ -27,6 +27,13 @@
   #was{display:block;color:var(--muted);font-size:.85rem;text-decoration:line-through 1px #b5645a}#when{color:var(--muted);font-size:.85rem;margin:.2rem 0 1rem}
   #url{color:var(--muted);font-size:.8rem;overflow-wrap:anywhere;user-select:all;margin:.6rem 0 0}#url:empty{display:none}
   .row{display:flex;gap:.5rem;flex-wrap:wrap}
+  #spot{border:2px solid var(--pink);background:linear-gradient(180deg,#c8b27a24,#c8b27a0a),var(--card);box-shadow:0 0 0 5px #c8b27a1a,0 12px 32px #0009;padding:1.6rem;margin-bottom:2rem}
+  #spot::before{content:"Featured entry";display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-bottom:.6rem}
+  #spot.linked::before{content:"Cited entry"}
+  #spot.linked{animation:cite 1.4s ease-out 2}
+  #big{font-size:clamp(1.7rem,7vw,2.2rem);line-height:1.2;color:#f1dca0}
+  @keyframes cite{0%{box-shadow:0 0 0 0 #c8b27acc,0 12px 32px #0009}100%{box-shadow:0 0 0 18px #c8b27a00,0 12px 32px #0009}}
+  @media (prefers-reduced-motion:reduce){#spot.linked{animation:none}}
 </style>
 <section id="spot" aria-live="polite">
   <p id="big">When figs fly</p>
@@ -289,7 +296,7 @@ function copied(button, msg) {
 }
 function fromHash() {
   const d = DATA.find(x => slug(x) === location.hash.slice(1));
-  if (d && d !== current) show(d);
+  if (d && d !== current) { show(d); $("spot").classList.add("linked"); }
   return d;
 }
 function el(tag, text) { const n = document.createElement(tag); n.textContent = text; return n; }
@@ -323,6 +330,7 @@ for (const name of Object.keys(FILTERS)) {
   $("chips").append(b);
 }
 $("spin").onclick = () => {
+  $("spot").classList.remove("linked");
   const pool = DATA.filter(d => d[4] === "*" && d !== current);
   pick(pool[Math.floor(Math.random() * pool.length)]);
 };
@@ -331,7 +339,7 @@ $("linkBig").onclick = e => link(current, e.target);
 $("q").oninput = render;
 addEventListener("hashchange", fromHash);
 render();
-fromHash();
+if (fromHash()) $("spot").classList.add("linked");
 </script>
 </body>
 </html>
